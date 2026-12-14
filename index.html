@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>West Church Hub — Mobile Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #17273f;
+      --teal: #8CC63F;
+      --teal-light: rgba(140, 198, 63, 0.16);
+      --bg: #050811;
+      --surface: #0f1623;
+      --surface-alt: #162235;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --border: #223454;
+      --input-bg: #090e1a;
+      --avatar-bg: #17273f;
+    }
+
+    html[data-theme="light"] {
+      --navy: #17273f;
+      --teal: #4d7c0f;
+      --teal-light: #ecfccb;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --input-bg: #ffffff;
+      --avatar-bg: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #03060c;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding-bottom: 92px;
+      position: relative;
+    }
+
+    .preview-bar {
+      background: #070b14;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .role-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .role-pill.active {
+      background: #8CC63F;
+      color: #09101c;
+      border-color: #8CC63F;
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #8CC63F;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #0b1322;
+      border: 1.5px solid #8CC63F;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .header-btn {
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-size: 18px;
+      padding: 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8CC63F;
+    }
+
+    main {
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #17273f 0%, #233c5e 60%, #3f6814 100%);
+      color: #ffffff;
+      padding: 22px 20px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(140, 198, 63, 0.35);
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .hero-btn {
+      background: #8CC63F;
+      color: #09101c;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hero-btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 10px;
+      gap: 8px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .action-card {
+      margin-bottom: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .action-card:hover {
+      transform: translateY(-2px);
+      border-color: #8CC63F;
+    }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .service-card {
+      border-left: 4px solid #8CC63F;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid rgba(140, 198, 63, 0.35);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .event {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .event-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .event-date {
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid rgba(140, 198, 63, 0.35);
+      border-radius: 12px;
+      padding: 9px 10px;
+      min-width: 62px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .event-date small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .post {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      border: 1px solid var(--border);
+      color: #8CC63F;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .primary {
+      background: #8CC63F;
+      color: #09101c;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .back {
+      background: transparent;
+      border: 0;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-top: 5px;
+    }
+
+    .cc-list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .cc-list-row {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cc-list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .cc-list-row:hover {
+      background: var(--surface-alt);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 2px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #8CC63F;
+      font-weight: 800;
+    }
+
+    .nav-pill-wrap {
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+
+    .nav-btn.active .nav-pill-wrap {
+      background: rgba(140, 198, 63, 0.16);
+    }
+
+    .nav-svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #17273f;
+      color: #ffffff;
+      border: 1.5px solid #8CC63F;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app">
+    <!-- Top Preview Role & Lock Control Bar -->
+    <div class="preview-bar">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button type="button" class="role-pill" data-role="guest" onclick="setPreviewRole('guest')">Guest</button>
+        <button type="button" class="role-pill active" data-role="member" onclick="setPreviewRole('member')">Demo Member</button>
+        <button type="button" class="role-pill" data-role="leader" onclick="setPreviewRole('leader')">Demo Leader</button>
+      </div>
+      <label class="flex items-center gap-1.5 font-semibold text-[#cbd5e1] cursor-pointer select-none">
+        <input type="checkbox" id="lockScreenToggle" checked onchange="toggleLockScreen(this.checked)" style="width:auto;margin:0;accent-color:#8CC63F" />
+        Lock Screen
+      </label>
+    </div>
+
+    <!-- Mobile App Header -->
+    <header>
+      <div class="brand" role="button" tabindex="0" onclick="navigateTo('home')" style="cursor:pointer">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M14 20L22 45L32 27L42 45L50 20" stroke="#8CC63F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <h1>West Church</h1>
+          <small>Love God. Love People. Make Disciples.</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="header-btn" onclick="notifyAction('Announcements opened')" aria-label="Announcements">
+          🔔<span class="notif-dot"></span>
+        </button>
+        <button type="button" class="header-btn" onclick="togglePreviewTheme()" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Viewport -->
+    <main id="viewport"></main>
+
+    <!-- 5-Tab Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Primary Navigation">
+      <div class="nav-inner">
+        <button type="button" class="nav-btn active" data-tab="home" onclick="navigateTo('home')">
+          <span class="nav-pill-wrap">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="connect" onclick="navigateTo('connect')">
+          <span class="nav-pill-wrap">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/><path d="M8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3z"/><path d="M2 19c0-2.67 5.33-4 6-4s6 1.33 6 4"/><path d="M14 15.2c1.2-.15 2-.2 2-.2.67 0 6 1.33 6 4"/></svg>
+          </span>
+          <span>Connect</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="groups" onclick="navigateTo('groups')">
+          <span class="nav-pill-wrap">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><circle cx="5.5" cy="15.5" r="2.5"/><circle cx="18.5" cy="15.5" r="2.5"/><path d="M8.5 9.5L7 13"/><path d="M15.5 9.5L17 13"/><path d="M8 16h8"/></svg>
+          </span>
+          <span>Groups</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="more" onclick="navigateTo('more')">
+          <span class="nav-pill-wrap">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg>
+          </span>
+          <span>More</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="profile" onclick="navigateTo('profile')">
+          <span class="nav-pill-wrap">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-4 4.5-6 7.5-6s6 2 7.5 6"/></svg>
+          </span>
+          <span>Me</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const previewState = {
+      role: "member",
+      lockScreen: true,
+      tab: "home",
+      joinedGroups: {
+        "Demo Small Group Alpha": "Member",
+        "Demo Small Group Beta": "Open",
+        "Demo Growth Track Step 1": "Open",
+        "Demo Growth Track Step 2": "Open"
+      },
+      communityNote: "Excited to grow together with our church family this week!"
+    };
+
+    function notifyAction(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function setPreviewRole(role) {
+      previewState.role = role;
+      document.querySelectorAll(".role-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.role === role);
+      });
+      const labels = { guest: "Guest", member: "Demo Member", leader: "Demo Leader" };
+      notifyAction("Role: " + labels[role]);
+      renderViewport();
+    }
+
+    function toggleLockScreen(checked) {
+      previewState.lockScreen = checked;
+      renderViewport();
+    }
+
+    function togglePreviewTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    }
+
+    function navigateTo(tab) {
+      previewState.tab = tab;
+      const navMap = {
+        home: "home",
+        connect: "connect",
+        groups: "groups",
+        growthtrack: "groups",
+        more: "more",
+        profile: "profile"
+      };
+      const activeNav = navMap[tab] || "home";
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === activeNav);
+      });
+      renderViewport();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function requestJoinDemo(name) {
+      previewState.joinedGroups[name] = previewState.role === "leader" ? "Member" : "Pending Approval";
+      notifyAction(
+        previewState.role === "leader"
+          ? "Added to " + name
+          : "Request sent for " + name
+      );
+      renderViewport();
+    }
+
+    function renderLockScreen() {
+      return `
+        <div class="hero">
+          <span class="badge" style="margin-bottom:8px">Members Hub</span>
+          <h2>Welcome Home</h2>
+          <p>Sign in with your church account or join with an invite code to view groups, next steps, and community updates.</p>
+        </div>
+
+        <div class="card">
+          <h3>Sign In or Join with Code</h3>
+          <label style="display:block;font-size:12.5px;font-weight:700;margin-top:8px">Email</label>
+          <input type="email" value="demo.member@example.org" />
+          <label style="display:block;font-size:12.5px;font-weight:700;margin-top:8px">Invite Code</label>
+          <input type="text" value="DEMO-INVITE" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="primary" style="flex:1" onclick="setPreviewRole('member')">Enter as Demo Member</button>
+            <button type="button" class="auth-secondary" onclick="setPreviewRole('leader')">Demo Leader</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      return `
+        <div class="hero">
+          <h2>Welcome Home</h2>
+          <p>Love God. Love People. Make Disciples. Explore groups, next steps, and upcoming church gatherings.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+            <button type="button" class="hero-btn" onclick="navigateTo('connect')">Find your next step</button>
+            <button type="button" class="hero-btn-ghost" onclick="navigateTo('groups')">Explore Groups</button>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>Explore your campus</h2>
+        </div>
+        <div class="grid">
+          <div class="card action-card" onclick="navigateTo('growthtrack')">
+            <div class="card-icon">🌱</div>
+            <h3>Demo Growth Track</h3>
+            <p>Walk through core steps and grow in faith.</p>
+          </div>
+          <div class="card action-card" onclick="navigateTo('groups')">
+            <div class="card-icon">👥</div>
+            <h3>Demo Small Groups</h3>
+            <p>Connect with a group and build community.</p>
+          </div>
+          <div class="card action-card" onclick="navigateTo('connect')">
+            <div class="card-icon">🙌</div>
+            <h3>First Time?</h3>
+            <p>New here? Get connected with our team.</p>
+          </div>
+          <div class="card action-card" onclick="navigateTo('more')">
+            <div class="card-icon">🙏</div>
+            <h3>Prayer &amp; Care</h3>
+            <p>Share prayer needs and request support.</p>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>Worship &amp; Giving</h2>
+        </div>
+        <div class="card service-card">
+          <span class="badge">Sunday Worship</span>
+          <h3 style="margin-top:8px">Weekly Worship &amp; Giving</h3>
+          <p>Gather with us on Sundays for worship and teaching, and give generously to support church ministry.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="primary" onclick="notifyAction('Online giving preview ready')">Give Online</button>
+            <button type="button" class="auth-secondary" onclick="navigateTo('groups')">View Groups</button>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>Upcoming events</h2>
+          <button type="button" class="back" onclick="navigateTo('more')">View all</button>
+        </div>
+        <div class="card event">
+          <div class="event-left">
+            <div class="event-date">SUN<small>Gathering</small></div>
+            <div>
+              <h3>Sunday Worship Experience</h3>
+              <p>Worship, biblical teaching, and next steps for the whole family.</p>
+            </div>
+          </div>
+          <button type="button" class="small-btn" onclick="notifyAction('Event reminder saved')">Save</button>
+        </div>
+
+        <div class="section-title">
+          <h2>Your next step</h2>
+        </div>
+        <div class="card action-card" onclick="navigateTo('connect')">
+          <h3>Discover your ministry calling</h3>
+          <p>Take a quick assessment to see where your gifts and passions fit best.</p>
+          <div style="margin-top:10px"><span class="badge">Start Matchmaker →</span></div>
+        </div>
+
+        <div class="section-title">
+          <h2>First Time?</h2>
+        </div>
+        <div class="card action-card" onclick="navigateTo('connect')">
+          <h3>New or looking to connect?</h3>
+          <p>Connect with a Welcome Ambassador to find a group, class, or serving team.</p>
+          <div style="margin-top:10px"><span class="badge">Get connected →</span></div>
+        </div>
+
+        <div class="section-title">
+          <h2>West Church Community</h2>
+        </div>
+        <div class="card">
+          <div class="post">
+            <div class="avatar">DM</div>
+            <div style="flex:1;min-width:0">
+              <strong>Demo Member</strong>
+              <p style="margin:4px 0">${previewState.communityNote}</p>
+              <small class="muted">Community Feed</small>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <button type="button" class="primary" onclick="navigateTo('more')">Visit community</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConnect() {
+      const tiles = [
+        { icon: "👥", title: "Demo Small Groups", sub: "Browse demo groups and request to join.", target: "groups" },
+        { icon: "🌱", title: "Demo Growth Track", sub: "Explore growth track steps.", target: "growthtrack" },
+        { icon: "🧭", title: "Ministry Matchmaker", sub: "Find teams that match your gifts.", target: "home" },
+        { icon: "👋", title: "First Time?", sub: "Connect with our welcome team.", target: "home" },
+        { icon: "🙏", title: "Prayer Requests", sub: "Share prayer needs with the team.", target: "more" },
+        { icon: "💛", title: "Give Online", sub: "Support ongoing church ministry.", target: "home" }
+      ];
+
+      return `
+        <div class="hero">
+          <h2>Connection Campus</h2>
+          <p>Find your community, take your next step, and get connected with others.</p>
+        </div>
+        <div class="grid">
+          ${tiles
+            .map(
+              (t) => `
+            <div class="card action-card" onclick="navigateTo('${t.target}')">
+              <div class="card-icon">${t.icon}</div>
+              <h3>${t.title}</h3>
+              <p>${t.sub}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderGroups() {
+      const isGT = previewState.tab === "growthtrack";
+      const items = isGT
+        ? [
+            { name: "Demo Growth Track Step 1", detail: "Foundations & Faith Story • Demo Leader" },
+            { name: "Demo Growth Track Step 2", detail: "Purpose & Serving • Demo Leader" }
+          ]
+        : [
+            { name: "Demo Small Group Alpha", detail: "Weekly Gathering • Demo Leader" },
+            { name: "Demo Small Group Beta", detail: "Midweek Fellowship • Demo Leader" }
+          ];
+
+      return `
+        <div class="hero">
+          <h2>${isGT ? "Demo Growth Track" : "Demo Small Groups"}</h2>
+          <p>${isGT ? "Select a demo growth track step below." : "Select a demo small group below to request to join."}</p>
+        </div>
+        ${items
+          .map((item) => {
+            const status = previewState.joinedGroups[item.name] || "Open";
+            return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <h3>${item.name}</h3>
+                  <p>${item.detail}</p>
+                </div>
+                <span class="badge">${status}</span>
+              </div>
+              <div style="margin-top:12px">
+                <button type="button" class="primary" onclick="requestJoinDemo('${item.name}')">
+                  ${status === "Open" ? "Request to Join" : status}
+                </button>
+              </div>
+            </div>
+          `;
+          })
+          .join("")}
+      `;
+    }
+
+    function renderMore() {
+      return `
+        <div class="section-title" style="margin-top:0">
+          <h2>More</h2>
+        </div>
+        <div class="cc-list-card">
+          <button type="button" class="cc-list-row" onclick="navigateTo('groups')">
+            <span>👥 Demo Small Groups</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="navigateTo('growthtrack')">
+            <span>🌱 Demo Growth Track</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="navigateTo('connect')">
+            <span>👋 First Time?</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="notifyAction('Prayer request form preview')">
+            <span>🙏 Prayer Requests</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="notifyAction('Community feed preview')">
+            <span>💬 West Church Community</span><span>›</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderProfile() {
+      const roleText =
+        previewState.role === "leader" ? "Demo Leader" : previewState.role === "member" ? "Demo Member" : "Guest";
+
+      return `
+        <div class="card">
+          <div class="post">
+            <div class="avatar">${previewState.role === "leader" ? "DL" : "DM"}</div>
+            <div>
+              <h3 style="margin:0">${roleText}</h3>
+              <p class="muted" style="margin-top:4px">Active Preview Role: ${roleText}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cc-list-card">
+          <button type="button" class="cc-list-row" onclick="navigateTo('groups')">
+            <span>👥 My Demo Groups</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="navigateTo('growthtrack')">
+            <span>🌱 My Demo Growth Track</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="notifyAction('Notification settings updated')">
+            <span>🔔 Notifications</span><span>›</span>
+          </button>
+          <button type="button" class="cc-list-row" onclick="setPreviewRole('guest')">
+            <span>↩ Switch to Guest</span><span>›</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderViewport() {
+      const viewport = document.getElementById("viewport");
+      const bottomNav = document.getElementById("bottomNav");
+
+      if (previewState.role === "guest" && previewState.lockScreen) {
+        bottomNav.style.display = "none";
+        viewport.innerHTML = renderLockScreen();
+        return;
+      }
+
+      bottomNav.style.display = "block";
+      if (previewState.tab === "connect") viewport.innerHTML = renderConnect();
+      else if (previewState.tab === "groups" || previewState.tab === "growthtrack") viewport.innerHTML = renderGroups();
+      else if (previewState.tab === "more") viewport.innerHTML = renderMore();
+      else if (previewState.tab === "profile") viewport.innerHTML = renderProfile();
+      else viewport.innerHTML = renderHome();
+    }
+
+    renderViewport();
+  </script>
+</body>
+</html>
