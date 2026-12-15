@@ -337,10 +337,6 @@
         <button type="button" class="role-pill-btn active" data-role="member" onclick="setPreviewRole('member')">Demo Member</button>
         <button type="button" class="role-pill-btn" data-role="leader" onclick="setPreviewRole('leader')">Demo Leader</button>
       </div>
-      <label style="display:flex;align-items:center;gap:5px;margin:0;font-size:11px;font-weight:700;cursor:pointer">
-        <input type="checkbox" id="lockGateCheck" onchange="toggleLockGate(this.checked)" style="width:auto;margin:0">
-        Lock Gate
-      </label>
     </div>
 
     <header>
@@ -616,9 +612,6 @@
     }
 
     window.showPage = function(pageId) {
-      if (lockedGate && currentRole === "guest") {
-        pageId = "account";
-      }
       const target = document.getElementById(pageId) || document.getElementById("home");
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       target.classList.add("active");
